@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematica</title>
+
+    <!-- Tailwind + DaisyUI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet"/>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="bg-base-200 min-h-screen">
+
+<div class="container mx-auto p-4 max-w-7xl">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-6 bg-base-100 p-4 rounded-xl shadow">
+        <h1 class="text-2xl font-bold">🎬 Cinematica</h1>
+
+        <div class="flex items-center gap-3">
+            <span id="videoCountBadge" class="badge badge-outline">0 видео</span>
+
+            <button onclick="toggleTheme()" class="btn btn-circle btn-sm">
+                <i id="themeIcon" class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="bg-base-100 p-5 rounded-xl shadow mb-6">
+        <input type="file" id="videoUploadInput" accept="video/*" multiple class="file-input file-input-bordered w-full" />
+    </div>
+
+    <!-- GRID -->
+    <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="text-center col-span-full opacity-50">
+            Нет видео
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<dialog id="videoModal" class="modal">
+    <div class="modal-box max-w-4xl p-0">
+        <video id="modalVideoPlayer" controls class="w-full"></video>
+        <div class="p-3 flex justify-between">
+            <span id="modalVideoTitle"></span>
+            <button class="btn btn-sm" onclick="closeModal()">Закрыть</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="main.js"></script>
+</body>
+</html>
